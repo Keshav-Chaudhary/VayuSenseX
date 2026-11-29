@@ -1,90 +1,103 @@
 import React from 'react';
-import { Home, Activity, Sliders, Gauge } from 'lucide-react';
+import { HeartPulse, Bike, Home } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 
 export const PillarGrid: React.FC = React.memo(() => {
   return (
-    <section id="features-section" className="py-20 border-t border-[var(--border)] bg-[var(--bg-subtle)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="mb-3 text-xs font-black tracking-[0.2em] text-[var(--accent)] uppercase">
-            Practical Everyday Tools
+    <section
+      id="features-section"
+      aria-labelledby="modes-heading"
+      className="mx-auto max-w-7xl overflow-hidden px-4 py-20 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div className="mb-3 text-xs font-black tracking-[0.2em] text-[var(--accent)] uppercase">
+          Tailored Protection Modes
+        </div>
+        <h2
+          id="modes-heading"
+          className="text-[var(--fg)] text-3xl font-black tracking-tight sm:text-5xl"
+        >
+          Three Thoughtfully Differentiated Modes
+        </h2>
+        <p className="text-[var(--fg-muted)] mt-4 text-base leading-relaxed sm:text-lg">
+          Every household and commuter faces different air risks. VayuSenseX adapts guidance across
+          vulnerable family care, cleaner transit routes, and indoor air purification.
+        </p>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-3">
+        {/* Mode 01: Sensitive Family Care */}
+        <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-8 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[var(--accent-subtle)] blur-[70px] transition-all group-hover:scale-150"
+          />
+          <div>
+            <span className="bg-[var(--surface-3)] text-[var(--accent)] relative mb-6 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
+              <HeartPulse className="size-6" aria-hidden="true" />
+            </span>
+            <div className="text-[var(--accent)] mb-2 text-xs font-bold tracking-wider uppercase">
+              Mode 01
+            </div>
+            <h3 className="text-[var(--fg)] text-2xl font-bold">Sensitive Family Care</h3>
+            <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
+              Daily routine scheduling for children, seniors, and asthma care—shifting outdoor play
+              and errands out of morning inversion peaks into midday clean-air windows.
+            </p>
           </div>
-          <h2 className="text-[var(--fg)] text-3xl font-black tracking-tight sm:text-5xl">
-            Built for Real Families, Not Just Scientists
-          </h2>
-          <p className="text-[var(--fg-muted)] mt-4 text-base leading-relaxed sm:text-lg">
-            Get clear answers you can actually use—from planning morning school runs to keeping your bedroom air safe without guessing.
-          </p>
+          <div className="text-[var(--fg-subtle)] mt-8 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
+            <span>Age-Weighted Breathing Math</span>
+            <Badge tone="accent">Family Safe</Badge>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-7 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
-            <div>
-              <span className="bg-[var(--surface-3)] text-[var(--accent)] relative mb-5 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
-                <Gauge className="size-6" />
-              </span>
-              <div className="text-[var(--accent)] mb-2 text-xs font-bold tracking-wider uppercase">Step 01</div>
-              <h3 className="text-[var(--fg)] text-xl font-bold">Live Air &amp; Smog Alerts</h3>
-              <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
-                Check today&apos;s air quality in India or US scales and get early warnings when calm winds trap smoke near the ground.
-              </p>
+        {/* Mode 02: Safer Commutes */}
+        <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-8 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[var(--caution-subtle)] blur-[70px] transition-all group-hover:scale-150"
+          />
+          <div>
+            <span className="bg-[var(--surface-3)] text-[var(--caution)] relative mb-6 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
+              <Bike className="size-6" aria-hidden="true" />
+            </span>
+            <div className="text-[var(--caution)] mb-2 text-xs font-bold tracking-wider uppercase">
+              Mode 02
             </div>
-            <div className="text-[var(--fg-subtle)] mt-6 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
-              <span>Live Tracking</span>
-              <Badge tone="accent">CPCB &amp; EPA</Badge>
-            </div>
+            <h3 className="text-[var(--fg)] text-2xl font-bold">Safer Commuter Routes</h3>
+            <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
+              Multi-modal corridor routing comparing metro, sealed EV cabins, and tree-lined
+              greenways against heavy diesel highways by inhaled particulate dose.
+            </p>
           </div>
-
-          <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-7 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
-            <div>
-              <span className="bg-[var(--surface-3)] text-teal-400 relative mb-5 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
-                <Activity className="size-6" />
-              </span>
-              <div className="text-teal-400 mb-2 text-xs font-bold tracking-wider uppercase">Step 02</div>
-              <h3 className="text-[var(--fg)] text-xl font-bold">Best Hours to Go Out</h3>
-              <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
-                Plan walks, errands, and school commutes during the cleanest hours of the day—tailored for kids, seniors, and asthma care.
-              </p>
-            </div>
-            <div className="text-[var(--fg-subtle)] mt-6 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
-              <span>Daily Routine</span>
-              <Badge tone="positive">Family Safe</Badge>
-            </div>
+          <div className="text-[var(--fg-subtle)] mt-8 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
+            <span>Dijkstra Corridor Router</span>
+            <Badge tone="caution">Lower Dose</Badge>
           </div>
+        </div>
 
-          <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-7 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
-            <div>
-              <span className="bg-[var(--surface-3)] text-emerald-400 relative mb-5 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
-                <Home className="size-6" />
-              </span>
-              <div className="text-emerald-400 mb-2 text-xs font-bold tracking-wider uppercase">Step 03</div>
-              <h3 className="text-[var(--fg)] text-xl font-bold">Cleaner Indoor Air</h3>
-              <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
-                Find out what size air purifier your room needs, how to make an affordable DIY box-fan filter, and when to open windows.
-              </p>
+        {/* Mode 03: Clean Indoor Sanctuary */}
+        <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-8 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[var(--positive-subtle)] blur-[70px] transition-all group-hover:scale-150"
+          />
+          <div>
+            <span className="bg-[var(--surface-3)] text-[var(--positive)] relative mb-6 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
+              <Home className="size-6" aria-hidden="true" />
+            </span>
+            <div className="text-[var(--positive)] mb-2 text-xs font-bold tracking-wider uppercase">
+              Mode 03
             </div>
-            <div className="text-[var(--fg-subtle)] mt-6 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
-              <span>Home Air</span>
-              <Badge tone="positive">Room Sizing</Badge>
-            </div>
+            <h3 className="text-[var(--fg)] text-2xl font-bold">Clean Indoor Sanctuary</h3>
+            <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
+              Room-by-room purifier CADR sizing, single-zone mass-balance clearance time, smart
+              window ventilation alerts, and $40 DIY box-fan filter blueprints.
+            </p>
           </div>
-
-          <div className="group bg-[var(--surface-2)] relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-faint)] p-7 shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent-line)] hover:shadow-[var(--shadow-md)]">
-            <div>
-              <span className="bg-[var(--surface-3)] text-amber-400 relative mb-5 flex size-12 items-center justify-center rounded-2xl border border-[var(--border)] shadow-inner">
-                <Sliders className="size-6" />
-              </span>
-              <div className="text-amber-400 mb-2 text-xs font-bold tracking-wider uppercase">Step 04</div>
-              <h3 className="text-[var(--fg)] text-xl font-bold">Compare Choices</h3>
-              <p className="text-[var(--fg-muted)] mt-3 text-sm leading-relaxed">
-                Test simple swaps—like taking the metro instead of driving or running a filter overnight—and see how much pollution you avoid.
-              </p>
-            </div>
-            <div className="text-[var(--fg-subtle)] mt-6 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
-              <span>What-If Tool</span>
-              <Badge tone="caution">Real Savings</Badge>
-            </div>
+          <div className="text-[var(--fg-subtle)] mt-8 flex items-center justify-between border-t border-[var(--border-strong)]/60 pt-4 text-xs font-semibold">
+            <span>5.0 ACH Smog Target</span>
+            <Badge tone="positive">Room Sizing</Badge>
           </div>
         </div>
       </div>

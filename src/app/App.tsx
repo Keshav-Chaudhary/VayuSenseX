@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { Navbar, ActiveNavView } from '../components/layout/Navbar';
+import { WorkspaceSidebar } from '../components/layout/WorkspaceSidebar';
 import { Footer } from '../components/layout/Footer';
 import { LandingPage } from '../features/landing/LandingPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -110,27 +111,37 @@ export const App: React.FC = () => {
   const activeOutdoorPm25 = snapshot.pollutants.pm25 ?? 150;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--fg)] font-sans">
+    <div className={`flex min-h-screen bg-[var(--bg)] text-[var(--fg)] font-sans ${currentView === 'landing' ? 'flex-col' : 'flex-col md:flex-row'}`}>
       {/* Skip to Content for Accessibility (WCAG 2.2 AA) */}
-      <a 
+      <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-[var(--accent)] text-white font-bold rounded-xl shadow-[var(--shadow-md)]"
       >
         Skip to main content
       </a>
 
-      {/* Main Navigation Header */}
-      <Navbar
-        currentView={currentView}
-        onNavigate={setCurrentView}
-        standard={standard}
-        onStandardChange={setStandard}
-        isSampleData={snapshot.isSampleData}
-        selectedCity={snapshot.location.city}
-      />
+      {/* Challenge 5 Left Sidebar when inside Workspace */}
+      {currentView !== 'landing' && (
+        <WorkspaceSidebar
+          currentView={currentView}
+          onNavigate={setCurrentView}
+          selectedCity={snapshot.location.city}
+        />
+      )}
 
-      {/* Main Content Area */}
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Main Navigation Header */}
+        <Navbar
+          currentView={currentView}
+          onNavigate={setCurrentView}
+          standard={standard}
+          onStandardChange={setStandard}
+          isSampleData={snapshot.isSampleData}
+          selectedCity={snapshot.location.city}
+        />
+
+        {/* Main Content Area */}
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {currentView === 'landing' && (
           <LandingPage
             onEnterDashboard={() => setCurrentView('dashboard')}
@@ -221,6 +232,7 @@ export const App: React.FC = () => {
 
       {/* Persistent Footer */}
       <Footer />
+      </div>
     </div>
   );
 };

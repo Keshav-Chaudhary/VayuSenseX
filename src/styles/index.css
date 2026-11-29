@@ -104,7 +104,7 @@ body {
   outline-offset: 2px;
 }
 
-/* ── Animations ─────────────────────────────────────── */
+/* ── Animations (Exact Challenge 5 Match) ──────────── */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -117,11 +117,9 @@ body {
 @keyframes rise {
   from {
     transform: translateY(16px) scale(0.98);
-    opacity: 0;
   }
   to {
     transform: translateY(0) scale(1);
-    opacity: 1;
   }
 }
 
@@ -147,12 +145,41 @@ body {
   }
 }
 
-.custom-fade-in {
+.custom-fade-in,
+.animate-fade-in {
   animation: fade-in 0.5s ease both;
 }
 
 .custom-rise {
   animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes float-calendar {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-7deg);
+  }
+}
+
+@keyframes float-photo {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(11deg);
+  }
+}
+
+.animate-float-calendar {
+  animation: float-calendar 5s ease-in-out infinite;
+}
+
+.animate-float-photo {
+  animation: float-photo 6s ease-in-out 0.8s infinite;
 }
 
 .stagger > * {
@@ -196,7 +223,8 @@ body {
 }
 
 /* ── Scrollbars ─────────────────────────────────────── */
-.scroll-thin {
+.scroll-thin,
+.custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -269,10 +297,17 @@ body {
 
 /* ── Backward Compatible Utility Classes ────────────── */
 .glass-panel {
-  background: rgba(22, 28, 43, 0.75);
+  background: rgba(22, 28, 43, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .glass-panel-subtle {

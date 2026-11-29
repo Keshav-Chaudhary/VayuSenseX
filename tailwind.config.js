@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -30,7 +32,7 @@ export default {
         critical: 'var(--critical)',
         neutral: 'var(--neutral)',
 
-        // VayuSenseX Domain Palette (Retained for Atmospheric Precision)
+        // VayuSenseX Domain Palette (Preserving full Tailwind 50-950 scales)
         midnight: {
           950: '#04070d',
           900: '#060b13',
@@ -41,13 +43,11 @@ export default {
           500: '#2a3d60',
         },
         cyan: {
-          400: '#22d3ee',
-          500: '#06b6d4',
+          ...colors.cyan,
           glow: '#00f2fe',
         },
         teal: {
-          400: '#2dd4bf',
-          500: '#14b8a6',
+          ...colors.teal,
         },
         aqi: {
           good: '#10b981',

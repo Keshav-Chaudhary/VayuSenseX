@@ -1,13 +1,9 @@
-import React from 'react';
-import {
-  Wind,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  Layers,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Wind, ArrowRight, Search, Layers } from 'lucide-react';
 import { EnvironmentalSnapshot, AQIStandard } from '../../domain/types';
 import { PillarGrid } from './PillarGrid';
+import { JourneySection } from './JourneySection';
+import { LandingCtaSection } from './LandingCtaSection';
 
 interface LandingPageProps {
   onEnterDashboard: () => void;
@@ -16,17 +12,24 @@ interface LandingPageProps {
   onStandardChange: (standard: AQIStandard) => void;
 }
 
+const CITY_QUICK_CHIPS = ['Delhi NCR', 'Bengaluru', 'Mumbai'] as const;
+
 export const LandingPage: React.FC<LandingPageProps> = ({
   onEnterDashboard,
   snapshot,
   standard,
   onStandardChange,
 }) => {
+  const [quickQuery, setQuickQuery] = useState('');
   const aqiResult = standard === 'CPCB' ? snapshot.cpcbAqi : snapshot.usEpaAqi;
+
+  const handleLaunch = (e: React.FormEvent) => {
+    e.preventDefault();
+    onEnterDashboard();
+  };
 
   return (
     <div className="relative overflow-hidden bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
-      {/* Ambient background glow lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-12 right-1/4 -z-10 h-[520px] w-[620px] rounded-full bg-[var(--accent)] opacity-10 blur-[140px]"
@@ -35,103 +38,92 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute bottom-10 left-4 -z-10 h-[400px] w-[500px] rounded-full bg-teal-500/10 blur-[130px]"
       />
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
 
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-24">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Hero Content */}
-            <div className="stagger flex flex-col justify-center lg:col-span-7 space-y-6">
-              {/* Eyebrow Badge */}
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-subtle)] px-3 py-1 shadow-[0_0_15px_var(--accent-subtle)] backdrop-blur-md sm:px-3.5 sm:py-1.5">
-                <Sparkles className="size-3.5 text-[var(--accent)]" />
+      {/* Hero Section matching Challenge 5 */}
+      <section className="relative pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+            <div className="stagger flex flex-col justify-center lg:col-span-6 xl:col-span-6">
+              <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-[var(--accent-line)] bg-[var(--accent-subtle)] px-3.5 py-1.5 shadow-[0_0_15px_var(--accent-subtle)] backdrop-blur-md">
+                <svg aria-hidden="true" className="size-3.5 fill-[var(--accent)]" viewBox="0 0 24 24">
+                  <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                </svg>
                 <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px]">
-                  <span className="text-[var(--fg-muted)]">YOUR DAILY CLEAN AIR COMPANION</span>
-                  <span className="text-[var(--accent)]">• MADE FOR FAMILIES</span>
+                  <span className="text-[var(--fg-muted)]">URBAN AIR QUALITY</span>
+                  <span className="text-[var(--accent)]">MADE SIMPLE</span>
                 </div>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="text-[var(--fg)] text-3xl leading-[1.08] font-black tracking-tight sm:text-5xl lg:text-5xl xl:text-[56px] 2xl:text-[64px]">
-                Understand the air. <br />
+              <h1 className="text-[var(--fg)] text-3xl leading-[1.08] font-black tracking-tight sm:text-5xl xl:text-[56px] 2xl:text-[62px]">
+                GenAI Air
+                <br />
                 <span className="bg-gradient-to-r from-[var(--accent)] via-cyan-300 to-teal-300 bg-clip-text text-transparent">
-                  Protect your world.
-                </span>
+                  Protection
+                </span>{' '}
+                Assistant
               </h1>
 
-              <p className="text-base sm:text-lg text-[var(--fg-muted)] max-w-2xl leading-relaxed">
-                Severe winter smog and city pollution can be stressful and confusing. VayuSenseX turns live air quality forecasts into clear, personalized daily advice—helping you pick the safest times to go outside, keep your indoor air clean, and plan healthier commutes.
+              <p className="text-[var(--fg-muted)] mt-4 max-w-[540px] text-xs leading-relaxed sm:text-sm md:text-base">
+                The calm, evidence-grounded workspace for families and urban commuters. Check live
+                CPCB &amp; US EPA air quality, optimize safe outdoor windows, size room purifiers,
+                and plan lower-pollution routes in minutes.
               </p>
 
-              {/* Plain-Language Promise Card */}
-              <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] shadow-[var(--shadow-sm)] text-xs text-[var(--fg-muted)] flex items-start gap-3">
-                <div className="size-2.5 rounded-full bg-[var(--accent)] mt-1 animate-pulse shrink-0" />
-                <span className="leading-relaxed">
-                  <strong className="text-[var(--fg)] font-bold">How VayuSenseX Helps:</strong> Trusted weather and air data handle the math, our AI explains it in plain words, and you stay in charge of your family&apos;s routine.
-                </span>
-              </div>
+              {/* Inline Quick-Launch Command Bar */}
+              <form onSubmit={handleLaunch} className="mt-6">
+                <div className="group bg-[var(--surface)]/90 relative flex items-center rounded-2xl border border-[var(--border-strong)] p-1.5 shadow-[var(--shadow-md)] backdrop-blur-xl transition-all focus-within:border-[var(--accent)]">
+                  <div className="text-[var(--fg-subtle)] flex pl-3">
+                    <Search className="size-4 group-focus-within:text-[var(--accent)]" aria-hidden="true" />
+                  </div>
+                  <input
+                    type="text"
+                    aria-label="Enter city or air quality question"
+                    value={quickQuery}
+                    onChange={(e) => setQuickQuery(e.target.value)}
+                    placeholder="Check city air or ask e.g. Delhi NCR morning walk..."
+                    className="w-full bg-transparent px-3 py-2 text-xs text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none sm:text-sm"
+                  />
+                  <button
+                    type="submit"
+                    id="hero-launch-btn"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-[var(--accent-strong)] sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <span>Check Your Air</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <button
-                  onClick={onEnterDashboard}
-                  id="hero-launch-btn"
-                  className="group flex h-11 sm:h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 sm:px-8 text-sm sm:text-base font-bold whitespace-nowrap text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-strong)] hover:shadow-[0_0_20px_var(--accent-line)]"
-                >
-                  <span>Check Live Air Quality</span>
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </button>
-                <button
-                  onClick={() => {
-                    const el = document.getElementById('features-section');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="flex h-11 sm:h-12 items-center justify-center rounded-full bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border-strong)] px-6 sm:px-8 text-sm sm:text-base font-semibold text-[var(--fg)] shadow-xs transition-all"
-                >
-                  See What It Can Do
-                </button>
-              </div>
-
-              {/* Key Benefits List */}
-              <div className="grid grid-cols-2 gap-3 pt-2 text-xs text-[var(--fg-muted)] font-medium">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-[var(--accent)] shrink-0" />
-                  <span>India (CPCB) &amp; US Air Scales</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-[var(--accent)] shrink-0" />
-                  <span>Trapped Smog Alerts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-[var(--accent)] shrink-0" />
-                  <span>Room Purifier &amp; DIY Filter Guide</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-[var(--accent)] shrink-0" />
-                  <span>Compare Safer Daily Habits</span>
-                </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-[var(--fg-subtle)] font-medium">Try:</span>
+                {CITY_QUICK_CHIPS.map((city) => (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => {
+                      setQuickQuery(city);
+                      onEnterDashboard();
+                    }}
+                    className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[11px] font-semibold text-[var(--fg-muted)] hover:border-[var(--accent-line)] hover:text-[var(--fg)] transition-colors"
+                  >
+                    {city}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Right Hero Live Interactive Air Quality Card */}
-            <div className="lg:col-span-5">
+            {/* Right Column: Live Air Quality Card */}
+            <div className="lg:col-span-6 xl:col-span-6">
               <div className="group bg-[var(--surface-2)] text-[var(--fg)] relative overflow-hidden rounded-3xl border border-[var(--border)] p-6 sm:p-7 shadow-[var(--shadow-md)] transition-all hover:border-[var(--accent-line)]">
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[var(--accent-subtle)] blur-[70px] pointer-events-none"
-                />
-
                 <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
                   <div>
                     <span className="text-[11px] font-mono uppercase text-[var(--accent)] font-bold tracking-wider">
                       Live Air Check
                     </span>
-                    <h3 className="text-xl font-black text-[var(--fg)] tracking-tight">{snapshot.location.city}</h3>
+                    <h2 className="text-xl font-black text-[var(--fg)] tracking-tight">{snapshot.location.city}</h2>
                     <p className="text-xs text-[var(--fg-subtle)]">{snapshot.location.area}</p>
                   </div>
 
-                  {/* Standard toggle inside card */}
                   <div
                     role="group"
                     aria-label="AQI Standard Selection"
@@ -158,7 +150,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* AQI Value Display */}
                 <div className="py-6 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-[var(--fg-subtle)] font-medium">Current Air Quality Score</span>
@@ -179,24 +170,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       {aqiResult.categoryLabel}
                     </div>
                   </div>
-
-                  {/* Main Pollutant */}
                   <div className="text-right">
                     <span className="text-xs text-[var(--fg-subtle)] font-medium">Main Pollutant</span>
                     <p className="text-2xl font-bold font-mono text-[var(--accent)] uppercase mt-1">
                       {aqiResult.dominantPollutant.toUpperCase()}
                     </p>
-                    <p className="text-xs text-[var(--fg-muted)] mt-1 font-mono">
-                      {snapshot.pollutants.pm25} µg/m³
-                    </p>
+                    <p className="text-xs text-[var(--fg-muted)] mt-1 font-mono">{snapshot.pollutants.pm25} µg/m³</p>
                   </div>
                 </div>
 
-                {/* Weather & Smog Trapping Summary */}
                 <div className="p-3.5 rounded-2xl bg-[var(--surface-3)] border border-[var(--border)] space-y-2 text-xs">
                   <div className="flex justify-between items-center text-[var(--fg-muted)]">
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Layers className="size-3.5 text-[var(--accent)]" />
+                      <Layers className="size-3.5 text-[var(--accent)]" aria-hidden="true" />
                       <span>Smog Ceiling Height:</span>
                     </span>
                     <span className="font-mono font-bold text-amber-300">
@@ -205,7 +191,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                   <div className="flex justify-between items-center text-[var(--fg-muted)]">
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Wind className="size-3.5 text-teal-400" />
+                      <Wind className="size-3.5 text-teal-400" aria-hidden="true" />
                       <span>Surface Wind:</span>
                     </span>
                     <span className="font-mono text-[var(--fg)]">
@@ -214,13 +200,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* Card CTA */}
                 <button
+                  type="button"
                   onClick={onEnterDashboard}
                   className="w-full mt-5 py-3 rounded-xl bg-[var(--accent-subtle)] hover:bg-[var(--accent)] hover:text-white border border-[var(--accent-line)] text-[var(--accent)] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
                 >
                   <span>Open Full Air Quality &amp; Daily Planner</span>
-                  <ArrowRight className="size-3.5" />
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -228,8 +214,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4 Everyday Pillars Section */}
       <PillarGrid />
+      <JourneySection />
+      <LandingCtaSection onEnterDashboard={onEnterDashboard} />
     </div>
   );
 };

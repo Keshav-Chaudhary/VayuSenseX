@@ -24,12 +24,12 @@ describe('Root App Integration, Badge UI, HomeSettingsTab & Dashboard Search', (
     render(<App />);
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeTruthy();
 
-    await user.click(screen.getByRole('button', { name: /Check Your Air|Start/i }));
+    await user.click(screen.getAllByRole('button', { name: /Check Your Air|Start/i })[0]!);
     await waitFor(() => {
       expect(screen.getAllByText(/Delhi NCR/i).length).toBeGreaterThan(0);
     });
 
-    const famTab = screen.getByRole('button', { name: /My Family/i });
+    const famTab = screen.getAllByRole('button', { name: /My Family/i })[0]!;
     await user.click(famTab);
     await waitFor(() => {
       expect(screen.getByText(/Sharma Family Household/i)).toBeTruthy();
